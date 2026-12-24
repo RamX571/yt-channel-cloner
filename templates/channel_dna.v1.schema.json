@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/RamX571/yt-channel-cloner/blob/main/templates/channel_dna.v1.schema.json",
+  "title": "channel_dna.json v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "channel",
+    "provenance_defaults",
+    "tracks",
+    "sister_network",
+    "packaging",
+    "visual_dna",
+    "voice_dna",
+    "story_spine"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "enum": ["1.0.0"] },
+    "generated_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T" },
+    "channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["channel_id", "handle", "name", "primary_language", "provenance"],
+      "properties": {
+        "channel_id": { "type": "string", "pattern": "^UC[A-Za-z0-9_-]{22}$" },
+        "handle": { "type": "string", "pattern": "^@.+" },
+        "name": { "type": "string", "minLength": 1 },
+        "primary_language": { "type": "string", "minLength": 2 },
+        "niche": { "type": "string" },
+        "provenance": {
+          "type": "string",
+          "enum": ["[FACT]", "[ESTIMATE]", "[CLAIM]", "[THIRD-PARTY TEARDOWN]", "[OUR READ]"]
+        }
+      }
+    },
+    "provenance_defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed_tags", "require_tag_on_metrics"],
+      "properties": {
+        "allowed_tags": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "string",
+            "enum": ["[FACT]", "[ESTIMATE]", "[CLAIM]", "[THIRD-PARTY TEARDOWN]", "[OUR READ]"]
+          }
+        },
+        "require_tag_on_metrics": { "type": "boolean" }
+      }
+    },
+    "tracks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["longform_16x9", "shorts_9x16"],
+      "properties": {
+        "longform_16x9": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "aspect_ratio", "duration_sec_range", "uploads_per_week", "rss_playlist_prefix", "provenance"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "aspect_ratio": { "type": "string", "enum": ["16:9"] },
+            "duration_sec_range": { "type": "array", "minItems": 2, "items": { "type": "integer", "minimum": 1 } },
+            "uploads_per_week": { "type": "number", "minimum": 0 },
+            "median_views_recent": { "type": "integer", "minimum": 0 },
+            "rss_playlist_prefix": { "type": "string", "enum": ["UULF", "UU"] },
+            "provenance": {
+              "type": "string",
+              "enum": ["[FACT]", "[ESTIMATE]", "[CLAIM]", "[THIRD-PARTY TEARDOWN]", "[OUR READ]"]
+            }
+          }
+        },
+        "shorts_9x16": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "aspect_ratio", "duration_sec_range", "uploads_per_week", "rss_playlist_prefix", "provenance"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "aspect_ratio": { "type": "string", "enum": ["9:16"] },
+            "duration_sec_range": { "type": "array", "minItems": 2, "items": { "type": "integer", "minimum": 1 } },
+            "uploads_per_week": { "type": "number", "minimum": 0 },
+            "median_views_recent": { "type": "integer", "minimum": 0 },
+            "rss_playlist_prefix": { "type": "string", "enum": ["UUSH", "UU"] },
+            "provenance": {
+              "type": "string",
+              "enum": ["[FACT]", "[ESTIMATE]", "[CLAIM]", "[THIRD-PARTY TEARDOWN]", "[OUR READ]"]
+            }
+          }
+        }
+      }
+    },
+    "sister_network": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["handle", "role", "relation_evidence", "provenance"],
+        "properties": {
+          "channel_id": { "type": "string", "pattern": "^UC[A-Za-z0-9_-]{22}$" },
+          "handle": { "type": "string", "pattern": "^@.+" },
+          "role": { "type": "string" },
+          "relation_evidence": { "type": "string" },
+          "provenance": {
+            "type": "string",
+            "enum": ["[FACT]", "[ESTIMATE]", "[CLAIM]", "[THIRD-PARTY TEARDOWN]", "[OUR READ]"]
+          }
+        }
+      }
+    },
+    "monetization_and_access": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "requires_embargo_access": { "type": "boolean" },
+        "launch_event_tiers": { "type": "array", "items": { "type": "string" } },
+        "audio_license_tier": { "type": "string" },
+        "monetization_stack": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "packaging": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title_formulas", "title_char_target", "thumbnail_rules", "anti_patterns", "provenance"],
+      "properties": {
+        "title_formulas": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "pattern", "example", "priority"],
+            "properties": {
+              "id": { "type": "string" },
+              "pattern": { "type": "string", "minLength": 3 },
+              "example": { "type": "string" },
+              "priority": { "type": "integer", "minimum": 1, "maximum": 5 }
+            }
+          }
+        },
+        "title_char_target": { "type": "array", "minItems": 2, "items": { "type": "integer", "minimum": 1 } },
+        "thumbnail_text_max_words": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "thumbnail_rules": { "type": "array", "items": { "type": "string" } },
+        "anti_patterns": { "type": "array", "items": { "type": "string" } },
+        "provenance": {
+          "type": "string",
+          "enum": ["[FACT]", "[ESTIMATE]", "[CLAIM]", "[THIRD-PARTY TEARDOWN]", "[OUR READ]"]
+        }
+      }
+    },
+    "visual_dna": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["palette_hex", "typography", "safe_zones", "pacing_beat_sec", "provenance"],
+      "properties": {
+        "palette_hex": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bg", "primary", "accent", "text", "warning"],
+          "properties": {
+            "bg": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "primary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "text": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+            "warning": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["display_font", "body_font", "subtitle_style"],
+          "properties": {
+            "display_font": { "type": "string" },
+            "body_font": { "type": "string" },
+            "subtitle_style": { "type": "string" }
+          }
+        },
+        "safe_zones": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["shorts_9x16_px", "longform_16x9_px"],
+          "properties": {
+            "shorts_9x16_px": { "type": "string" },
+            "longform_16x9_px": { "type": "string" }
+          }
+        },
+        "pacing_beat_sec": { "type": "number", "minimum": 0.2 },
+        "provenance": {
+          "type": "string",
+          "enum": ["[FACT]", "[ESTIMATE]", "[CLAIM]", "[THIRD-PARTY TEARDOWN]", "[OUR READ]"]
+        }
+      }
+    },
+    "voice_dna": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wpm_range", "tone_rules", "banned_phrases", "register", "provenance"],
+      "properties": {
+        "wpm_range": { "type": "array", "minItems": 2, "items": { "type": "integer", "minimum": 60, "maximum": 300 } },
+        "register": { "type": "string" },
+        "tone_rules": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "banned_phrases": { "type": "array", "items": { "type": "string" } },
+        "tts_voice_hint": { "type": "string" },
+        "provenance": {
+          "type": "string",
+          "enum": ["[FACT]", "[ESTIMATE]", "[CLAIM]", "[THIRD-PARTY TEARDOWN]", "[OUR READ]"]
+        }
+      }
+    },
+    "story_spine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hook_rules", "beats", "chapter_template", "cta_rule", "provenance"],
+      "properties": {
+        "hook_rules": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "beats": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["order", "name", "purpose", "target_pct"],
+            "properties": {
+              "order": { "type": "integer", "minimum": 1 },
+              "name": { "type": "string" },
+              "purpose": { "type": "string" },
+              "target_pct": { "type": "integer", "minimum": 1, "maximum": 100 }
+            }
+          }
+        },
+        "chapter_template": { "type": "array", "items": { "type": "string" } },
+        "cta_rule": { "type": "string" },
+        "provenance": {
+          "type": "string",
+          "enum": ["[FACT]", "[ESTIMATE]", "[CLAIM]", "[THIRD-PARTY TEARDOWN]", "[OUR READ]"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-24T06:46:00Z",
+  "channel": {
+    "channel_id": "UCBJycsmduvYEL83R_U4JriQ",
+    "handle": "@mkbhd",
+    "name": "Marques Brownlee",
+    "primary_language": "English (en-US)",
+    "niche": "Flagship Consumer Tech & Hardware Reviews",
+    "provenance": "[FACT]"
+  },
+  "provenance_defaults": {
+    "allowed_tags": ["[FACT]", "[ESTIMATE]", "[CLAIM]", "[THIRD-PARTY TEARDOWN]", "[OUR READ]"],
+    "require_tag_on_metrics": true
+  },
+  "tracks": {
+    "longform_16x9": {
+      "enabled": true,
+      "aspect_ratio": "16:9",
+      "duration_sec_range": [480, 2040],
+      "uploads_per_week": 1.7,
+      "median_views_recent": 6900000,
+      "rss_playlist_prefix": "UULF",
+      "provenance": "[FACT]"
+    },
+    "shorts_9x16": {
+      "enabled": true,
+      "aspect_ratio": "9:16",
+      "duration_sec_range": [20, 60],
+      "uploads_per_week": 1.0,
+      "median_views_recent": 0,
+      "rss_playlist_prefix": "UUSH",
+      "provenance": "[ESTIMATE]"
+    }
+  },
+  "sister_network": [
+    {
+      "handle": "@autofocus",
+      "role": "vertical_spinout",
+      "relation_evidence": "EV & car reviews (1.31M subs, co-published collabs on @mkbhd)",
+      "provenance": "[FACT]"
+    },
+    {
+      "channel_id": "UCG7J20LhUeLl6y_Emi7OJrA",
+      "handle": "@TheStudio",
+      "role": "bts",
+      "relation_evidence": "Studio gear & behind-the-scenes (977K subs)",
+      "provenance": "[FACT]"
+    },
+    {
+      "channel_id": "UCEcrRXW3oEYfUctetZTAWLw",
+      "handle": "@Waveform",
+      "role": "podcast",
+      "relation_evidence": "Weekly tech podcast (542K subs, avg 1h35m)",
+      "provenance": "[FACT]"
+    },
+    {
+      "handle": "@WaveformClips",
+      "role": "clips",
+      "relation_evidence": "Podcast highlight clips (551K subs, 700 videos)",
+      "provenance": "[FACT]"
+    }
+  ],
+  "monetization_and_access": {
+    "requires_embargo_access": true,
+    "launch_event_tiers": ["tier1_keynote_impressions", "tier2_challenger_review", "follow_up_long_term", "annual_awards"],
+    "audio_license_tier": "custom_artist_licensed_or_epidemic_sound_soundalike",
+    "monetization_stack": ["adsense", "host_read_sponsors", "affiliate_links", "merch"]
+  },
+  "packaging": {
+    "title_formulas": [
+      {
+        "id": "F1",
+        "pattern": "[Product Name] [Review/Impressions]: [2-4 Word Verdict]!",
+        "example": "iPhone Duo Review: First Generation Fun!",
+        "priority": 1
+      },
+      {
+        "id": "F2",
+        "pattern": "[Product Name]: What [Flagship Competitor] COULD Have Been!",
+        "example": "Meta VR Glasses: What Vision Pro 2 COULD Have Been!",
+        "priority": 1
+      },
+      {
+        "id": "F3",
+        "pattern": "Is [Legacy Brand]... Back?",
+        "example": "Is Motorola... Back?",
+        "priority": 2
+      },
+      {
+        "id": "F4",
+        "pattern": "[Product] is The Most [Brand] Product They've Ever [Brand]d",
+        "example": "OLED iPad Mini is The Most Apple Product They've Ever Appled",
+        "priority": 2
+      }
+    ],
+    "title_char_target": [24, 58],
+    "thumbnail_text_max_words": 2,
+    "thumbnail_rules": [
+      "Hero hardware macro silhouette on matte-black or dark studio surface",
+      "Zero to 2 words max; let product silhouette and title verdict carry the click",
+      "Clean rim lighting and subtle red brand accent without cluttered stickers"
+    ],
+    "anti_patterns": [
+      "Spec-sheet clutter in titles",
+      "Clickbait neon arrows or 5+ word thumbnail text",
+      "Treating Impressions and Full Review as the same video"
+    ],
+    "provenance": "[FACT]"
+  },
+  "visual_dna": {
+    "palette_hex": {
+      "bg": "#000000",
+      "primary": "#5A5A5A",
+      "accent": "#FF0000",
+      "text": "#FFFFFF",
+      "warning": "#EEEEEE"
+    },
+    "typography": {
+      "display_font": "Clean Geometric Sans (Minimalist Chapter Cards)",
+      "body_font": "Inter / Helvetica Neue",
+      "subtitle_style": "Standard CC; restrained minimalist lower-thirds only for specs/chapters"
+    },
+    "safe_zones": {
+      "shorts_9x16_px": "Right 16%, Bottom 25%, Top 8% clear",
+      "longform_16x9_px": "Bottom 10% clear for chapter bar and lower-thirds"
+    },
+    "pacing_beat_sec": 3.5,
+    "provenance": "[THIRD-PARTY TEARDOWN]"
+  },
+  "voice_dna": {
+    "wpm_range": [155, 175],
+    "register": "Measured, authoritative, jargon-accessible tech critic",
+    "tone_rules": [
+      "Lead with a crisp real-world thesis before diving into specs",
+      "Balance clear strengths with honest first-gen trade-offs",
+      "Speak conversationally without shouting or hyperbole"
+    ],
+    "banned_phrases": ["smash that subscribe button", "insane mind-blowing clickbait filler"],
+    "tts_voice_hint": "Calm deep American male close-mic delivery",
+    "provenance": "[OUR READ]"
+  },
+  "story_spine": {
+    "hook_rules": [
+      "0-15s cold-open motorized macro B-roll paired with a 1-line punchy thesis",
+      "Signature verbal opener transitioning immediately to core hardware trade-off before Chapter 1"
+    ],
+    "beats": [
+      { "order": 1, "name": "Cold Open & Thesis", "purpose": "Visual product reveal + sharp verdict premise", "target_pct": 10 },
+      { "order": 2, "name": "Hardware & Design", "purpose": "Tactile build, display, and daily-use feel", "target_pct": 25 },
+      { "order": 3, "name": "Real-World Performance", "purpose": "Camera, battery, software, and edge-case tests", "target_pct": 35 },
+      { "order": 4, "name": "Trade-Offs & Rivals", "purpose": "Honest flaws compared against flagship competitors", "target_pct": 20 },
+      { "order": 5, "name": "Final Verdict", "purpose": "Clear buyer recommendation and ecosystem takeaway", "target_pct": 10 }
+    ],
+    "chapter_template": ["0:00 Intro", "1:15 First Impressions & Design", "4:30 Real-World Tests", "10:00 Trade-Offs", "14:00 Verdict"],
+    "cta_rule": "Subtle sponsor integration and clean outro; never beg for likes mid-hook.",
+    "provenance": "[FACT]"
+  }
+}

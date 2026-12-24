@@ -382,3 +382,54 @@ def test_skill_md_and_zip_bundle() -> None:
     assert "yt-channel-cloner/scripts/package_generated_skill.py" in names
     phase_files = [n for n in names if n.startswith("yt-channel-cloner/references/phases/phase-")]
     assert len(phase_files) == 10
+
+
+def test_channel_dna_schema_and_compiler() -> None:
+    from yt_cloner.dna import (
+        compile_chatgpt_project_instructions,
+        compile_skill_markdown,
+        validate_channel_dna,
+    )
+
+    repo_root = Path(__file__).resolve().parents[1]
+    mkbhd_dna_path = repo_root / "examples" / "mkbhd-style-video-creator" / "channel_dna.json"
+    dna = json.loads(mkbhd_dna_path.read_text(encoding="utf-8"))
+    assert validate_channel_dna(dna) == []
+
+    skill_md = compile_skill_markdown(dna)
+    assert "name: mkbhd-style-video-creator" in skill_md
+    assert "#FF0000" in skill_md
+
+    cgpt = compile_chatgpt_project_instructions(dna)
+    assert len(cgpt) <= 7800
+    assert "#FF0000" in cgpt
+    assert "[Product Name] [Review/Impressions]: [2-4 Word Verdict]!" in cgpt
+
+
+def test_rss_url_builder_and_chapter_parser() -> None:
+    from yt_cloner.rss import build_rss_url, parse_chapters, parse_rss_xml
+
+    cid = "UCBJycsmduvYEL83R_U4JriQ"
+    assert build_rss_url(cid, "longform").endswith("playlist_id=UULFBJycsmduvYEL83R_U4JriQ")
+    assert build_rss_url(cid, "shorts").endswith("playlist_id=UUSHBJycsmduvYEL83R_U4JriQ")
+
+    desc = "16:9 at 10:30 AM EST (John 3:16)\n0:00 Intro\n1:13 First Gen\n3:21 Hardware"
+    parsed_ch = parse_chapters(desc)
+    assert parsed_ch["valid_chapters"] is True
+    assert len(parsed_ch["chapters"]) == 3
+
+    xml = """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+  <title>Test</title><yt:channelId>UCBJycsmduvYEL83R_U4JriQ</yt:channelId>
+  <entry>
+    <yt:videoId>ESABTN4VtrA</yt:videoId><title>Demo</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=ESABTN4VtrA"/>
+    <published>2026-10-21T15:00:00+00:00</published><updated>2026-10-21T16:00:00+00:00</updated>
+    <media:group><media:description>0:00 A\n0:15 B\n0:45 C</media:description>
+    <media:community><media:statistics views="42000"/></media:community></media:group>
+  </entry>
+</feed>"""
+    feed = parse_rss_xml(xml)
+    assert feed["entry_count"] == 1
+    assert feed["entries"][0]["views"] == 42000
+    assert feed["entries"][0]["has_valid_chapters"] is True
