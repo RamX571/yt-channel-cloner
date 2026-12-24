@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yt-channel-cloner"
+version = "0.1.0"
+description = "CLI toolkit and reusable prompt templates for the 10-phase YouTube channel reverse-engineering and cloning system."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+fetch = ["yt-dlp>=2024.1.0"]
+pdf = ["weasyprint>=60.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+yt-cloner = "yt_cloner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

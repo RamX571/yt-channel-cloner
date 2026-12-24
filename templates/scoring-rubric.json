@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0.0",
+  "title": "YouTube Channel Cloner — Idea, Packaging & Hook Scoring Rubric",
+  "scale": {
+    "min": 1,
+    "max": 5,
+    "labels": {
+      "1": "Weak — rebuild before production",
+      "2": "Below bar — major revision needed",
+      "3": "Passable — test with caution",
+      "4": "Strong — ready for production",
+      "5": "Outlier potential — prioritize immediately"
+    }
+  },
+  "pass_thresholds": {
+    "idea_weighted_min": 3.8,
+    "packaging_weighted_min": 4.0,
+    "hook_weighted_min": 4.0,
+    "greenlight_overall_min": 4.0
+  },
+  "categories": {
+    "idea_quality": {
+      "weight": 0.35,
+      "description": "Scores whether the core video concept can earn broad attention inside the target niche.",
+      "criteria": [
+        {
+          "id": "curiosity_gap",
+          "name": "Curiosity Gap",
+          "weight": 0.25,
+          "question": "Does the premise open an irresistible question the viewer wants answered immediately?"
+        },
+        {
+          "id": "audience_fit",
+          "name": "Audience & Niche Fit",
+          "weight": 0.25,
+          "question": "Does the idea match the target viewer's real pain, desire, or fascination without drifting off-niche?"
+        },
+        {
+          "id": "stakes_or_payoff",
+          "name": "Stakes or Payoff Clarity",
+          "weight": 0.20,
+          "question": "Can a stranger immediately tell what is won, lost, revealed, or transformed?"
+        },
+        {
+          "id": "novelty",
+          "name": "Fresh Angle / Differentiation",
+          "weight": 0.15,
+          "question": "Is there a specific twist that separates this from generic copies of the reference channel?"
+        },
+        {
+          "id": "feasibility",
+          "name": "Production Feasibility",
+          "weight": 0.15,
+          "question": "Can this be executed credibly with your real budget, skills, and timeline?"
+        }
+      ]
+    },
+    "packaging": {
+      "weight": 0.35,
+      "description": "Scores title + thumbnail synergy as a single click-decision unit.",
+      "criteria": [
+        {
+          "id": "mobile_clarity",
+          "name": "Mobile Thumbnail Clarity",
+          "weight": 0.25,
+          "question": "Is the focal point and contrast readable at small mobile feed size in under 1 second?"
+        },
+        {
+          "id": "title_thumbnail_complement",
+          "name": "Title-Thumbnail Complement",
+          "weight": 0.25,
+          "question": "Do the title and thumbnail add distinct information rather than repeating the same words?"
+        },
+        {
+          "id": "brevity_and_punch",
+          "name": "Title Brevity & Punch",
+          "weight": 0.20,
+          "question": "Is the title tight, concrete, and front-loaded with the hook before truncation?"
+        },
+        {
+          "id": "emotion_or_tension",
+          "name": "Visual Tension / Emotion",
+          "weight": 0.15,
+          "question": "Does the frame trigger immediate emotion, contrast, scale, or before/after tension?"
+        },
+        {
+          "id": "promise_honesty",
+          "name": "Promise Honesty",
+          "weight": 0.15,
+          "question": "Does the video deliver honestly on what the title and thumbnail imply?"
+        }
+      ]
+    },
+    "hook_0_60s": {
+      "weight": 0.30,
+      "description": "Scores the opening 0-60 seconds for click confirmation, stakes, and forward momentum.",
+      "criteria": [
+        {
+          "id": "click_confirmation",
+          "name": "Instant Click Confirmation (0-5s)",
+          "weight": 0.25,
+          "question": "Do the first words and visuals confirm the viewer clicked the right video with zero fluff?"
+        },
+        {
+          "id": "open_loop",
+          "name": "Primary Open Loop",
+          "weight": 0.25,
+          "question": "Is a clear question, goal, or tension planted before the 20-second mark?"
+        },
+        {
+          "id": "stakes_established",
+          "name": "Stakes & Rules Established",
+          "weight": 0.20,
+          "question": "Does the viewer understand what happens next and why it matters?"
+        },
+        {
+          "id": "pacing_and_cuts",
+          "name": "Visual Momentum & Pacing",
+          "weight": 0.15,
+          "question": "Do visuals, B-roll, or pattern interrupts evolve purposefully every few seconds?"
+        },
+        {
+          "id": "transition_into_body",
+          "name": "Seamless Bridge Into Act 1",
+          "weight": 0.15,
+          "question": "Does the hook hand off cleanly into the first escalation beat without a dead drop?"
+        }
+      ]
+    }
+  }
+}

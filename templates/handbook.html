@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{REPORT_TITLE}} — {{CHANNEL_NAME}}</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --surface: #f8fafc;
+      --navy: #0f172a;
+      --accent: #FF3D3D;
+      --accent-soft: #fff1f2;
+      --fact-bg: #dcfce7;
+      --fact-text: #166534;
+      --fact-border: #86efac;
+      --est-bg: #dbeafe;
+      --est-text: #1d4ed8;
+      --est-border: #93c5fd;
+      --claim-bg: #fef3c7;
+      --claim-text: #b45309;
+      --claim-border: #fcd34d;
+      --read-bg: #f3e8ff;
+      --read-text: #7e22ce;
+      --read-border: #d8b4fe;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 16mm 14mm 18mm 14mm;
+      @bottom-left {
+        content: "{{CHANNEL_NAME}} • Channel Cloning Handbook";
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #0f172a;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 10pt;
+      line-height: 1.55;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page-wrap {
+      max-width: 190mm;
+      margin: 0 auto;
+      padding: 8mm 4mm;
+    }
+
+    .cover-header {
+      border-top: 5px solid var(--accent);
+      padding: 14pt 0 12pt 0;
+      margin-bottom: 14pt;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-eyebrow {
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4pt;
+    }
+
+    h1 {
+      font-size: 24pt;
+      line-height: 1.15;
+      margin: 0 0 6pt 0;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 11pt;
+      color: var(--muted);
+      margin: 0 0 10pt 0;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10pt 18pt;
+      font-size: 8.5pt;
+      color: var(--muted);
+    }
+
+    .meta-strip strong {
+      color: var(--navy);
+    }
+
+    .meta-strip a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6pt 10pt;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6pt;
+      padding: 7pt 10pt;
+      margin-bottom: 14pt;
+      font-size: 8pt;
+      color: var(--muted);
+    }
+
+    .legend-title {
+      font-weight: 700;
+      color: var(--navy);
+      margin-right: 4pt;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 7pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 1pt 5pt;
+      border-radius: 3pt;
+      border: 1px solid transparent;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .badge-fact {
+      background: var(--fact-bg);
+      color: var(--fact-text);
+      border-color: var(--fact-border);
+    }
+
+    .badge-estimate {
+      background: var(--est-bg);
+      color: var(--est-text);
+      border-color: var(--est-border);
+    }
+
+    .badge-claim {
+      background: var(--claim-bg);
+      color: var(--claim-text);
+      border-color: var(--claim-border);
+    }
+
+    .badge-our-read {
+      background: var(--read-bg);
+      color: var(--read-text);
+      border-color: var(--read-border);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8pt;
+      margin: 0 0 16pt 0;
+      break-inside: avoid;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 5pt;
+      padding: 9pt 10pt;
+    }
+
+    .kpi-label {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 3pt;
+    }
+
+    .kpi-value {
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .kpi-note {
+      font-size: 7.5pt;
+      color: var(--muted);
+      margin-top: 3pt;
+    }
+
+    .handbook-section {
+      margin-bottom: 18pt;
+      padding-bottom: 10pt;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .handbook-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-kicker {
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2pt;
+    }
+
+    h2 {
+      font-size: 15pt;
+      color: var(--navy);
+      margin: 0 0 8pt 0;
+      line-height: 1.25;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 11.5pt;
+      color: var(--navy);
+      margin: 12pt 0 5pt 0;
+      break-after: avoid;
+    }
+
+    h4 {
+      font-size: 10pt;
+      color: var(--muted);
+      margin: 10pt 0 4pt 0;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 7pt 0;
+    }
+
+    .callout-simple {
+      background: var(--accent-soft);
+      border-left: 3.5pt solid var(--accent);
+      border-radius: 0 5pt 5pt 0;
+      padding: 8pt 11pt;
+      margin: 8pt 0 11pt 0;
+      break-inside: avoid;
+    }
+
+    .callout-title {
+      font-size: 7.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin-bottom: 2pt;
+    }
+
+    .callout-simple p:last-child {
+      margin-bottom: 0;
+    }
+
+    blockquote {
+      margin: 8pt 0;
+      padding: 6pt 10pt;
+      border-left: 3pt solid var(--navy);
+      background: var(--surface);
+      color: var(--muted);
+      break-inside: avoid;
+    }
+
+    blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8pt 0 12pt 0;
+      font-size: 8.8pt;
+      break-inside: avoid;
+    }
+
+    thead th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      font-weight: 700;
+      padding: 6pt 7pt;
+      border-bottom: 2.5pt solid var(--accent);
+    }
+
+    tbody td {
+      padding: 5.5pt 7pt;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: var(--surface);
+    }
+
+    ul, ol {
+      margin: 4pt 0 8pt 0;
+      padding-left: 16pt;
+    }
+
+    li {
+      margin-bottom: 3pt;
+    }
+
+    ul.checklist {
+      list-style: none;
+      padding-left: 4pt;
+    }
+
+    ul.checklist li input[type="checkbox"] {
+      margin-right: 5pt;
+      accent-color: var(--accent);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 8.5pt;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3pt;
+      padding: 0 3pt;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 5pt;
+      padding: 8pt 10pt;
+      overflow-x: auto;
+      font-size: 8pt;
+      line-height: 1.45;
+      break-inside: avoid;
+    }
+
+    pre code {
+      background: none;
+      border: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 12pt 0;
+    }
+
+    .report-footer {
+      margin-top: 18pt;
+      padding-top: 8pt;
+      border-top: 1px solid var(--border);
+      font-size: 8pt;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media print {
+      .page-wrap {
+        max-width: none;
+        padding: 0;
+      }
+      .handbook-section {
+        break-inside: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="cover-header">
+      <div class="brand-eyebrow">YT Channel Cloner • Reverse-Engineering Handbook</div>
+      <h1>{{REPORT_TITLE}}</h1>
+      <p class="subtitle">{{REPORT_SUBTITLE}}</p>
+      <div class="meta-strip">
+        <span><strong>Target Channel:</strong> {{CHANNEL_NAME}}</span>
+        <span><strong>Link:</strong> <a href="{{CHANNEL_URL}}">{{CHANNEL_URL}}</a></span>
+        <span><strong>Your Niche:</strong> {{YOUR_NICHE}}</span>
+        <span><strong>Generated:</strong> {{GENERATED_AT}}</span>
+      </div>
+    </header>
+
+    <div class="legend" aria-label="Evidence tag legend">
+      <span class="legend-title">Evidence Tags:</span>
+      <span><span class="badge badge-fact">FACT</span> Verified public data</span>
+      <span><span class="badge badge-estimate">ESTIMATE</span> Modeled / inferred range</span>
+      <span><span class="badge badge-claim">CLAIM</span> Self-reported / unverified</span>
+      <span><span class="badge badge-our-read">OUR READ</span> Strategic interpretation</span>
+    </div>
+
+    {{KPIS_HTML}}
+
+    <main>
+      {{SECTIONS_HTML}}
+    </main>
+
+    <footer class="report-footer">
+      {{FOOTER_NOTE}}
+    </footer>
+  </div>
+</body>
+</html>
