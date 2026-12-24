@@ -351,3 +351,34 @@ def test_real_prompts_if_present() -> None:
         pytest.skip("Real prompts/phase-*.md files not present yet")
     errors = validate_prompts(pdir)
     assert errors == [], f"Prompt validation errors: {errors}"
+
+
+def test_skill_md_and_zip_bundle() -> None:
+    import zipfile
+
+    repo_root = Path(__file__).resolve().parents[1]
+    skill_md = repo_root / "SKILL.md"
+    assert skill_md.is_file(), "Root SKILL.md must exist"
+    fm, body = parse_frontmatter(skill_md.read_text(encoding="utf-8"))
+    assert fm.get("name") == "yt-channel-cloner"
+    assert "description" in fm and len(str(fm["description"])) > 50
+    assert "Stage 2: Generate the Channel-Clone Video-Creator Skill" in body
+
+    zip_path = repo_root / "yt-channel-cloner-skill.zip"
+    assert zip_path.is_file(), "yt-channel-cloner-skill.zip must exist at repo root"
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        names = set(zf.namelist())
+    # Verify single top-level folder per Agent Skills spec (agentskills.io)
+    assert all(n.startswith("yt-channel-cloner/") for n in names)
+    assert "yt-channel-cloner/SKILL.md" in names
+    assert "yt-channel-cloner/references/01-10-phase-framework.md" in names
+    assert "yt-channel-cloner/references/02-visual-and-video-analysis-protocol.md" in names
+    assert "yt-channel-cloner/references/03-channel-skill-generator-spec.md" in names
+    assert "yt-channel-cloner/references/04-video-production-pipeline.md" in names
+    assert "yt-channel-cloner/templates/generated-channel-skill-template.md" in names
+    assert "yt-channel-cloner/examples/veritasium-style-video-creator/SKILL.md" in names
+    assert "yt-channel-cloner/examples/zackdfilms-style-video-creator/SKILL.md" in names
+    assert "yt-channel-cloner/scripts/analyze_channel.py" in names
+    assert "yt-channel-cloner/scripts/package_generated_skill.py" in names
+    phase_files = [n for n in names if n.startswith("yt-channel-cloner/references/phases/phase-")]
+    assert len(phase_files) == 10
